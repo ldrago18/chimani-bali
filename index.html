@@ -998,3 +998,296 @@ and this small at the same time.</div>
     if(k==="bd")bird();else if(k==="ct")meow();else chime();
     const r=e.currentTarget.getBoundingClientRect(),s=$("#say");
     s.textContent=LINES[k][li[k]++%LINES[k].length];s.style.left=clamp(r.left+r.width/2,130,innerWidth-130)+"px";s.style.top=Math.max(90,r.top-8)+"px";s.classList.add("on");
+    fx(k==="ct"?["💗","✨"]:k==="bd"?["🌸","🍃","✨"]:["🌺","✨","💛"],r.left+r.width/2,r.top,8);
+    clearTimeout(s.t);s.t=setTimeout(()=>s.classList.remove("on"),3400);
+  };
+
+  const FOUND=new Set();
+  $$(".mg[data-m]").forEach((b,n)=>{const a=b.dataset.m.split("|");let i=-1;b.onclick=()=>{i=(i+1)%a.length;FOUND.add(n+"_"+i);const h=[...FOUND].filter(k=>k.startsWith(n+"_")).length;b.nextElementSibling.innerHTML=`<div class="note">${a[i]}<small>✨ ${h} of ${a.length} surprises found here${h<a.length?". Tap again!":"."}</small></div>`;const r=b.getBoundingClientRect();fx([...b.dataset.e],r.left+r.width/2,r.top,14);if(on){bird();chime()}}});
+
+  const LETTER=[
+    "Dear Maithali (or Chimani, Nezuko, Khule — whichever version of you has arrived today 😄),",
+    "",
+    "One of my earliest memories of you: you were sitting alone in the dark, wearing a yellow-golden dress. I didn’t see your face. I just remember that image. I never imagined then that you would become someone so special to me. Funny how life keeps its best plot twists quiet.",
+    "",
+    "I hope this little island gives you a place to wander in your own way. No schedule to obey, no boxes to tick, no pressure to make every moment count. You can follow a path, sit beside the water, make something, laugh at something silly, or do absolutely nothing. All of it counts.",
+    "",
+    "And I want you to remember something, especially on the days you forget: you are beautiful, strong, and the kind of person who makes a whole island feel like it’s been waiting for her. Not because of what you achieve or how much you manage to carry. Just because you are you. I will keep reminding you whenever you need it — even if I have to repeat myself until you roll your eyes at me. 😄",
+    "",
+    "I hope you get to discover more of the world, but also more of yourself. I hope you feel free, curious, brave, peaceful, silly, and completely alive. Your dreams deserve room. Your voice deserves to be heard. And I’ll always be cheering for you — proudly, loudly, and occasionally with terrible tour-guide jokes.",
+    "",
+    "So be silly, be joyful, and sing those beautiful songs out loud. Chase the sunsets, wear the sunglasses, capture the moments, and make memories that last a lifetime.",
+    "",
+    "Also, please eat on time. This is a very serious travel instruction. Your angry face is beautiful in its own way, especially when you show it to me. 😄 Kaalji ghe.",
+    "",
+    "Whatever the day looks like, you are not alone. I am here, and I am always there for you.",
+    "",
+    "— Amity Dumpty 🌱✨",
+    "(your enthusiastic, snack-carrying tour guide)"
+  ].join("\n");
+
+  const box=html=>{$("#lt").style.whiteSpace="normal";$("#lt").innerHTML=html;$("#ov2").hidden=false;$("#ov2").style.display="grid";$("#ox").focus()};
+  const shut=()=>{clearInterval(window.bi);$("#ov2").hidden=true;$("#ov2").style.display="none"};
+  $("#lb").onclick=()=>{
+    $("#lt").style.whiteSpace="normal";
+    $("#lt").innerHTML='<div class="letter-cover"><div class="letter-heading">A little note for you 🌺</div><div class="letter-body" id="letterBody"></div></div><div class="letter-exit"><button type="button" id="letterBack">← Back to the journal</button><button type="button" id="letterClose">Close ×</button></div>';
+    const parts=LETTER.split("\n\n"),body=$("#letterBody");
+    parts.forEach((part,i)=>{const p=document.createElement("p");p.textContent=part;body.append(p);if(i<parts.length-1){const divider=document.createElement("div");divider.className="letter-divider";divider.setAttribute("aria-hidden","true");divider.textContent=["✿  ✨  ✿","🌿  🐥  🌿","☁️  ✦  🌱","🌺  ✨  🌺"][i%4];body.append(divider)}});
+    $("#ov2").hidden=false;$("#ov2").style.display="grid";$("#ox").focus();
+    $("#letterBack").onclick=shut;$("#letterClose").onclick=shut;
+    fx(["🏮","🌿","✨","🌸"],innerWidth/2,innerHeight*.7,22);if(on)chime();
+  };
+  $("#ox").onclick=shut;$("#ov2").onclick=e=>{if(e.target.id==="ov2")shut()};
+
+  /* ---------- Mystery Parcel Prologue with Botanical Bali Floral Box ---------- */
+  const IN=$("#intro"),IS=$("#is");let dl=0,introTimers=[];
+  const sy=(w,t)=>`<p class="bub ${w=="m"?"cat":"bird"}" style="animation-delay:${(dl++*.65).toFixed(2)}s"><b>${w=="m"?"Mau":"Chimani"}:</b> ${t}</p>`;
+  const nx=(id,t)=>`<p style="text-align:center;margin-top:1rem"><button class="btn" id="${id}">${t}</button></p>`;
+  const dots=n=>`<div class="step-dots">${Array.from({length:6},(_,i)=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+
+  const PARCEL=`<svg viewBox="0 0 320 220" class="ps" role="img" aria-label="A keepsake parcel wrapped in brown kraft paper, sage silk ribbon, a frangipani flower medallion, dark chocolates, Balinese blossoms, and sprout leaves"><ellipse cx="160" cy="204" rx="124" ry="9" fill="rgba(59,36,18,.22)"/><rect x="48" y="96" width="224" height="102" rx="14" fill="#CFA670" stroke="#8A6636" stroke-width="2.2"/><path d="M48 106Q160 112 272 106" stroke="#B68A52" stroke-width="2.5" fill="none"/><path d="M56 186H264" stroke="#B68A52" stroke-width="2" opacity=".7"/><rect x="148" y="96" width="24" height="102" fill="#1B5E4B"/><rect x="48" y="138" width="224" height="19" fill="#287961"/><path d="M160 94C144 74 122 76 126 91C130 100 148 98 160 94Z" fill="#1B5E4B"/><path d="M160 94C176 74 198 76 194 91C190 100 172 98 160 94Z" fill="#287961"/><path d="M156 96L138 118L147 121L160 101Z" fill="#154B3C"/><path d="M164 96L182 118L173 121L160 101Z" fill="#216853"/><g transform="translate(66 102)"><path d="M-12 6C-28 0-32 -14-18 -18C-8 -20 -4 -8 0 0Z" fill="#4E9A65"/><path d="M10 4C24 -4 30 -16 16 -20C6 -22 2 -10 0 0Z" fill="#68B97E"/><circle cx="-14" cy="-6" r="6.5" fill="#FFFDF8"/><circle cx="-6" cy="-14" r="6.5" fill="#FFFDF8"/><circle cx="4" cy="-12" r="6.5" fill="#FFFDF8"/><circle cx="2" cy="-2" r="6.5" fill="#FFFDF8"/><circle cx="-9" cy="1" r="6.5" fill="#FFFDF8"/><circle cx="-7" cy="-7" r="4.2" fill="#FFD15C"/></g><g transform="translate(248 168)"><path d="M0 0C14 -8 24 -2 18 10C12 18 2 10 0 0Z" fill="#58A86E"/><path d="M-2 -2C-14 -12-24 -6-18 6C-12 14-2 8-2 -2Z" fill="#77C58B"/><circle cx="0" cy="-9" r="5.5" fill="#FF9EB5"/><circle cx="8" cy="-3" r="5.5" fill="#FFB3C6"/><circle cx="5" cy="6" r="5.5" fill="#FF9EB5"/><circle cx="-5" cy="6" r="5.5" fill="#FFB3C6"/><circle cx="-8" cy="-3" r="5.5" fill="#FFB3C6"/><circle cx="0" cy="0" r="3.5" fill="#FFE074"/></g><g transform="translate(116 84)"><path d="M0 12Q-2 0-12 -4Q-2 -8 0 4Q2 -8 12 -4Q2 0 0 12Z" fill="#68C3A3" stroke="#1B5E4B" stroke-width="1.2"/></g><circle cx="160" cy="147" r="21" fill="#F7E7B8" stroke="#A9783D" stroke-width="2.2"/><circle cx="160" cy="147" r="16.5" fill="none" stroke="#C18B4B" stroke-width="1" stroke-dasharray="2 2"/><g transform="translate(160 147)"><ellipse cy="-8" rx="4.2" ry="7" fill="#FFFDF2"/><ellipse cy="8" rx="4.2" ry="7" fill="#FFFDF2"/><ellipse cx="-8" rx="7" ry="4.2" fill="#FFFDF2"/><ellipse cx="8" rx="7" ry="4.2" fill="#FFFDF2"/><ellipse cx="-5.7" cy="-5.7" rx="4" ry="6.5" transform="rotate(-45 -5.7 -5.7)" fill="#FFFDF2"/><ellipse cx="5.7" cy="5.7" rx="4" ry="6.5" transform="rotate(-45 5.7 5.7)" fill="#FFFDF2"/><circle r="3.6" fill="#E6A94F"/></g><circle cx="190" cy="132" r="5.5" fill="#70412C" stroke="#4A281B" stroke-width=".8"/><circle cx="215" cy="124" r="4.5" fill="#865237" stroke="#4A281B" stroke-width=".7"/><rect x="184" y="164" width="80" height="25" rx="7" fill="#FFFDF8" stroke="#D7C8B2" stroke-width="1" transform="rotate(-3 224 176)"/><text x="224" y="174" font-size="6.4" text-anchor="middle" fill="#1F1B14" font-weight="800" transform="rotate(-3 224 176)">FOR MAITHALI</text><text x="224" y="183" font-size="5.8" text-anchor="middle" fill="#9D4234" font-weight="800" transform="rotate(-3 224 176)">OPEN WHEN CURIOUS</text><use class="bob" href="#cat" x="182" y="20" width="76" height="76"/><use class="bob" href="#bird" x="14" y="34" width="66" height="56"/></svg>`;
+
+  const PK=[["ic-leaf","Comfortable clothes"],["ic-sun","Comfortable shoes"],["ic-spark","Sketchbook & colours"],["ic-cam","Camera or phone"],["ic-wind","Thick cold coffee"],["ic-gift","Cadbury Bournville chocolate"],["ic-lotus","Varan-bhaat with tup"],["ic-moon","Zero overthinking"]];
+  const MI=["Mau climbs into the suitcase. “This is a good seat.”","Mau removes the sketchbook to make room for himself.","Chimani, Chief Travel Officer: “Items stay in the bag, Mau.”","Mau: “I have marked the snack locations. You are welcome.”","Mau: “I vote for nap. This is an excellent itinerary.”"];
+
+  function closeIntro(){
+    introTimers.forEach(clearTimeout);introTimers=[];
+    IN.classList.add("out");
+    setTimeout(()=>{IN.hidden=true;IN.style.display="none"},450);
+    window.scrollTo(0,0);
+  }
+  window.closeIntro=closeIntro;
+
+  function st(n){
+    introTimers.forEach(clearTimeout);introTimers=[];
+    dl=0;IN.hidden=false;IN.style.display="block";IN.classList.remove("out");IN.scrollTop=0;
+    ST[n]();
+  }
+  let parcelArrivalCuePlayed=false;
+  const ST=[
+    ()=>{IS.innerHTML=`<div class="intro-card">${dots(0)}<span class="badge"><svg viewBox="0 0 24 24"><use href="#ic-box"/></svg> An ordinary day</span><h2>A parcel has arrived.</h2><p class="sub">Wrapped in frangipani blossoms and sage ribbon, with a little note: “Aamchyaa Khulyaa Chimani Saathi.”</p><button class="pc" id="pc" aria-label="Tap the parcel to open it">${PARCEL}</button><p style="text-align:center;font-weight:700;font-size:.86rem;color:var(--md-primary)">Tap the parcel to hear its little doorbell & untie</p></div>`;$("#pc").onclick=()=>{ensureJourneySound();if(!parcelArrivalCuePlayed){parcelCue("bell");parcelArrivalCuePlayed=true;setTimeout(()=>parcelCue("open"),520);setTimeout(()=>st(1),780)}else{parcelCue("open");st(1)}}},
+    ()=>{IS.innerHTML=`<div class="intro-card">${dots(1)}<h2>Mau got there first.</h2>${PARCEL}${sy("b","Security breach. Somebody call airport authorities.")}${sy("m","I am simply inspecting the parcel. It could contain snacks.")}${nx("n1","Look inside →")}</div>`;$("#n1").onclick=()=>st(2)},
+    ()=>{IS.innerHTML=`<div class="intro-card">${dots(2)}<h2>Inside the parcel</h2><div class="gr"><div class="it"><svg viewBox="0 0 24 24"><use href="#ic-leaf"/></svg><span>Travel journal</span></div><div class="it"><svg viewBox="0 0 24 24"><use href="#ic-map"/></svg><span>Illustrated map</span></div><div class="it"><svg viewBox="0 0 24 24"><use href="#ic-gift"/></svg><span>Bournville chocolate 🍫</span></div><div class="it"><svg viewBox="0 0 24 24"><use href="#ic-mail"/></svg><span>Sealed envelope</span></div></div><div class="mini-notes"><div class="mini-note"><small>A tiny card</small>A little chocolate happiness, just because. 🍫</div><div class="mini-note"><small>Another tiny card</small>For curious days, happy surprises & little discoveries. ✨</div></div><div class="hand">“Some journeys begin long before the bags are packed. Sometimes all it takes is one passing mention, a little curiosity, and the thought that a beautiful idea deserves its own little world. This one is yours. Take the long way, stop for the flowers, and keep the moments that make you smile.” — Amity Dumpty.</div>${nx("n2","Open the sealed envelope →")}</div>`;$("#n2").onclick=()=>st(3)},
+    ()=>{IS.innerHTML=`<div class="intro-card">${dots(3)}<span class="badge"><svg viewBox="0 0 24 24"><use href="#ic-spark"/></svg> A little mystery</span><h2>The sealed envelope</h2><p class="sub">There are three tiny surprises tucked inside. Open the envelope to find them.</p><div class="env" id="ev"><div class="eb"></div><div class="ltr"><span class="badge" style="margin:0">A little note for Maithali</span><div class="envelope-note">May this little journey bring you wonder, calm and a thousand tiny discoveries.<br><b>🐥🌱✨</b></div></div><div class="fl"></div><div class="ef"></div></div><button class="btn tonal" id="revealSurprise" type="button">Unfold the surprise ✨</button><div id="surpriseReveal"><p style="text-align:center;font-weight:800;color:var(--md-primary)">A few little things, chosen with a smile</p><div class="surprise-grid"><div class="surprise-tile"><span>🌸</span>Orchid blooms<small> a little colour</small></div><div class="surprise-tile"><span>🍫</span>Bournville hearts<small> a favourite treat</small></div><div class="surprise-tile"><span>🗺️</span>A Bali wander-map<small>no fixed route</small></div></div><p style="font-size:.93rem;color:var(--md-on-surface-variant)">This little adventure was imagined for you because you once mentioned Bali. No schedule to obey, no boxes to tick — just room to wander, notice, laugh and discover.</p>${sy("b","Mau has inspected the snacks. The little sparrow has claimed the map. Chimani, the journey is yours.")}${nx("n3","Pack the bags →")}</div></div>`;$("#revealSurprise").onclick=()=>{$("#ev").classList.add("open");$("#surpriseReveal").classList.add("on");$("#revealSurprise").hidden=true;fx(["🌸","✨","🍃","🐥"],innerWidth/2,innerHeight*.48,22);parcelCue("open")};$("#n3").onclick=()=>st(4)},
+    ()=>{IS.innerHTML=`<div class="intro-card">${dots(4)}<span class="badge"><svg viewBox="0 0 24 24"><use href="#ic-gift"/></svg> Operation</span><h2>Pack the impossible cat</h2><p class="sub">Tap anything to tuck it in.</p><div class="gr">${PK.map(p=>`<button class="pk" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#${p[0]}"/></svg><span>${p[1]}</span></button>`).join("")}</div><p class="bub cat" id="pl" aria-live="polite" style="animation:none"><b>Mau:</b> I am not in the suitcase. (I am in the suitcase.)</p>${nx("n4","Get boarding pass →")}</div>`;let k=0;$$(".pk").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",on);$("#pl").innerHTML=MI[k++%MI.length];const r=b.getBoundingClientRect();fx(["🌿","✨"],r.left+r.width/2,r.top,5)});$("#n4").onclick=()=>st(5)},
+    ()=>{IS.innerHTML=`<div class="intro-card">${dots(5)}<span class="badge"><svg viewBox="0 0 24 24"><use href="#ic-plane"/></svg> Cleared for take-off</span><h2>Your Bali Boarding Pass</h2><div class="bp-card"><div class="bp-head">CHIMANI AIRWAYS <span>FLT CH-1809</span></div><div class="bp-route"><div><div class="bp-code">HOME</div><div class="bp-city">One Small Step</div></div><div class="bp-plane"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#ic-plane"/></svg><span>NONSTOP</span></div><div style="text-align:right"><div class="bp-code">DPS</div><div class="bp-city">Bali Island</div></div></div><div class="bp-meta"><div class="bp-cell"><small>Passenger</small><b>MAITHALI</b></div><div class="bp-cell"><small>Gate</small><b>CLOUD 09</b></div><div class="bp-cell"><small>Seat</small><b>01A · WIN</b></div></div><div class="bp-sponsor-stamp">✦ SPONSORED BY <strong>AMITY DUMPTY</strong> ✦</div></div>${sy("b","I read all the signs twice. Window seat is yours!")}${sy("m","Wake me when we are above the snacks.")}<div class="postcard-wrap"><div class="postcard-flip" id="postcardFlip"><div class="postcard-face postcard-front"><span class="postcard-stamp">🌴</span><h3>A little something from Bali…</h3><p>A postcard has been waiting to find you.</p><button class="postcard-tap" id="revealPostcard" type="button">Turn the postcard over ✨</button></div><div class="postcard-face postcard-back"><img src="postcard-final.webp" alt="Chimani’s whimsical Bali postcard: a girl in a straw sun hat and yellow dress watches the sunset, with Mau the sunglasses-wearing cat and a little photographer sparrow" loading="lazy" decoding="async"><div class="postcard-caption">Just Bali. Little surprises. Little discoveries. · Om Swasti Astu</div></div></div></div><div class="postcard-next" id="postcardNext" hidden>${nx("n5","Step into Bali →")}</div><p class="sub" id="postcardHint" style="text-align:center">A tiny keepsake, sealed until you turn it over.</p></div>`;$("#revealPostcard").onclick=()=>{const card=$("#postcardFlip");card.classList.add("revealed");$("#postcardNext").hidden=false;$("#postcardHint").textContent="A little postcard, just for this adventure. 🌿";fx(["🌸","✨","🐥"],innerWidth/2,innerHeight*.45,14);parcelCue("open")};$("#n5").onclick=()=>{closeIntro();setTimeout(()=>{window.scrollTo({top:0,behavior:"auto"});},480)}}
+  ];
+  $("#sk").onclick=closeIntro;
+
+  /* ---------- Map, Gifts, Breathe, Journal, M3 Dock ---------- */
+  const PL=[
+    {n:"Ubud",s:2,x:205,y:100,ic:"ic-leaf",a:"Artistic, green, creative and peaceful",d:"Emerald rice terraces, small streets, cafés, tropical gardens and art studios.",t:"Sketch something, browse an art studio, or watch the green change with the light.",b:"Peek into the art studio",h:"A tiny studio is tucked down a side lane. Nobody expects you to make something good — just something."},
+    {n:"Tirta Empul",s:3,x:226,y:76,ic:"ic-drop",a:"Reflective, peaceful and culturally meaningful",d:"A sacred spring-water temple known for its purification tradition. Visit respectfully and follow local guidance.",t:"Notice the water and architecture. Taking part in rituals is optional — a quiet look is enough.",b:"Find the little note",h:"A handwritten note floats on the water: you don’t need to perform anything for a quiet moment to matter."},
+    {n:"Sidemen",s:4,x:252,y:104,ic:"ic-wind",a:"Quiet, expansive and natural",d:"Green valleys, rice fields, mountain views, village paths and rainy afternoons.",t:"Take a gentle walk, sit with the view, or enjoy an afternoon with no plan.",b:"Open the postcard",h:"A postcard is pinned to a village café board: the view will still be there if you take your time."},
+    {n:"Uluwatu",s:5,x:116,y:166,ic:"ic-sun",a:"Dramatic, coastal and open",d:"Ocean cliffs, the Indian Ocean and a sky that changes slowly toward evening.",t:"Find a safe viewpoint, feel the sea breeze, watch the light shift, or stay for the first stars.",b:"Find a keepsake",h:"A smooth seashell, washed ashore. No perfect photograph required. Just be there."}
+  ];
+  function openMap(){
+    box(`<h3 class="xh">The Bali Island Map</h3><p>Tap any pin. Any order. No fixed route.</p><svg viewBox="0 0 360 220" style="width:100%;border-radius:22px;background:#C8ECEF;border:1px solid var(--md-outline-variant)"><path d="M60 130Q50 80 110 66Q190 40 270 68Q326 90 300 134Q260 176 200 166Q150 196 96 176Q62 166 60 130Z" fill="#B9E3C6" stroke="#1B5E4B" stroke-width="2.5"/><path d="M205 100Q214 82 226 76Q239 88 252 104M205 100Q156 125 116 166" fill="none" stroke="#D18A42" stroke-width="2.5" stroke-dasharray="4 6" opacity=".8"/><path d="M78 93q12-10 24 0m-10-9 10 9-10 9" fill="none" stroke="#fffdf8" stroke-width="2" opacity=".85"/><g fill="#397B55" opacity=".55"><path d="M94 145q-12-16-24-5 9 2 24 5m0 0q13-18 25-7-10 2-25 7"/><path d="M278 145q-12-16-24-5 9 2 24 5m0 0q13-18 25-7-10 2-25 7"/></g><text x="80" y="35" font-size="9" fill="#397B55" font-weight="700" letter-spacing="2">A LITTLE ISLAND OF SURPRISES</text><text x="280" y="198" font-size="8" fill="#397B55" text-anchor="end">not to scale · wander freely</text>${PL.map((p,i)=>`<g class="pin" tabindex="0" role="button" aria-label="${p.n}" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="20" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="12" fill="#FFFDF8" opacity=".8"/><circle cx="${p.x}" cy="${p.y}" r="8.5" fill="#9D4234" stroke="#FFFDF8" stroke-width="2.5"/><circle cx="${p.x}" cy="${p.y}" r="3" fill="#FFD373"/></g>`).join("")}</svg><div class="map-caption">A few places to begin. The best discoveries may be the ones not marked here.</div><div id="pd"></div>`);
+    const sh=i=>{const p=PL[i];$("#pd").innerHTML=`<h3 class="xh" style="margin-top:.8rem">${p.n}</h3><p style="color:var(--md-primary);font-weight:700">${p.a}</p><p>${p.d}</p><p><b>You might enjoy:</b> ${p.t}</p><div class="btn-row"><button class="btn tonal" id="hb">${p.b}</button><button class="btn" id="wd">Wander there ↗</button></div><div id="hn"></div>`;$("#hb").onclick=()=>{$("#hn").innerHTML=`<div class="note">${p.h}</div>`;fx(["✨","🌺"],innerWidth/2,innerHeight*.6,8);if(on)chime()};$("#wd").onclick=()=>{shut();go(p.s)}};
+    $$(".pin").forEach(g=>{g.onclick=()=>sh(+g.dataset.i);g.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();sh(+g.dataset.i)}}});
+  }
+
+  const GI=[
+    ["ic-mail","Open when you need a smile","For the days that feel a little too full: take the softer route, keep your favourite things close, and let the day be ordinary if it wants to be. Mau, naturally, still has opinions about your snacks."],
+    ["ic-spark","A pocket reminder","A small note for an ordinary day: you do not have to turn every moment into an achievement. Keep a little room for curiosity, a favourite song, and a path you have never taken."],
+    ["ic-plane","A postcard from me","A note from somewhere along the journey: Mau has fallen asleep on the travel bag, the little sparrow has taken charge of the camera, and the orchid I found is tucked safely between these pages. Hope one small thing makes you smile today. — Amity Dumpty"],
+    ["ic-drop","For a difficult day","Take a breath. Have some water. Give yourself a little time. You do not have to figure everything out today. Rest, change your mind, and take things one small step at a time."]
+  ];
+  function openGifts(){
+    const o=jg("gifts","{}");
+    const orchid=`<svg viewBox="0 0 180 130" role="img" aria-label="Illustration of a pink orchid spray"><path d="M88 120Q91 80 75 42M91 120Q102 78 125 49M90 120Q80 89 49 70" fill="none" stroke="#477d50" stroke-width="4" stroke-linecap="round"/><path d="M89 118Q61 109 52 120Q72 127 89 118M94 117Q119 105 136 116Q117 128 94 117" fill="#6b9c5c"/><g fill="#e9a3c0" stroke="#bd6d94" stroke-width="1.4"><ellipse cx="74" cy="35" rx="13" ry="22" transform="rotate(-30 74 35)"/><ellipse cx="97" cy="31" rx="13" ry="22" transform="rotate(28 97 31)"/><ellipse cx="87" cy="16" rx="12" ry="20"/><ellipse cx="65" cy="52" rx="12" ry="20" transform="rotate(-65 65 52)"/><ellipse cx="105" cy="52" rx="12" ry="20" transform="rotate(65 105 52)"/></g><circle cx="87" cy="37" r="8" fill="#f5d56c"/><circle cx="87" cy="37" r="3" fill="#9b5b55"/><g fill="#f3bfd2"><ellipse cx="127" cy="43" rx="10" ry="16" transform="rotate(25 127 43)"/><ellipse cx="143" cy="55" rx="10" ry="16" transform="rotate(75 143 55)"/><ellipse cx="123" cy="63" rx="10" ry="16" transform="rotate(-35 123 63)"/></g><circle cx="130" cy="54" r="5" fill="#f5d56c"/></svg>`;
+    const chocolates=`<svg viewBox="0 0 180 130" role="img" aria-label="Milk and dark chocolate heart-shaped chocolates"><g stroke="#8b4b2e" stroke-width="1.5"><path d="M45 62C26 42 5 61 20 80L48 106L76 80C91 60 67 42 48 62Z" fill="#6b3828"/><path d="M103 32C88 15 69 31 82 48L105 70L128 48C141 31 118 15 103 32Z" fill="#75412d"/><path d="M122 81C108 66 92 80 103 94L123 114L144 94C156 80 137 66 122 81Z" fill="#5c3024"/></g><path d="M31 63q8-8 15 0M92 32q7-7 13 0M113 82q6-6 11 0" fill="none" stroke="#c58b62" stroke-width="3" stroke-linecap="round"/><path d="M12 22l8-7 8 7-8 7zM147 25l8-7 8 7-8 7z" fill="#e5bf77"/></svg>`;
+    const polaroidCamera=`<svg viewBox="0 0 180 130" role="img" aria-label="A cute vintage instant camera illustration"><defs><linearGradient id="camBody" x2="0" y2="1"><stop stop-color="#fff0d2"/><stop offset="1" stop-color="#d7b99a"/></linearGradient></defs><path d="M25 43Q25 34 35 34H58L66 22H111L120 34H145Q155 34 155 44V103Q155 112 145 112H35Q25 112 25 103Z" fill="url(#camBody)" stroke="#755943" stroke-width="3"/><path d="M26 49H154" stroke="#bd8e64" stroke-width="3"/><rect x="38" y="43" width="23" height="9" rx="3" fill="#9a6d50"/><circle cx="91" cy="75" r="30" fill="#6d6258" stroke="#fff7e7" stroke-width="5"/><circle cx="91" cy="75" r="20" fill="#7db3b0" stroke="#403c39" stroke-width="4"/><circle cx="91" cy="75" r="10" fill="#263c49"/><circle cx="85" cy="68" r="5" fill="#e5f5ed" opacity=".9"/><rect x="119" y="48" width="21" height="10" rx="3" fill="#fff6dc" stroke="#9b7655"/><path d="M47 112v8h88v-8" fill="#fffdf7" stroke="#d6c5a8" stroke-width="2"/><path d="M69 18q22-13 44 0" fill="none" stroke="#d18a42" stroke-width="3" stroke-linecap="round"/></svg>`;
+    box(`<h3 class="xh">A Little Gift Corner</h3><p>Not just notes — a few little keepsakes for the journey, too.</p><div class="gift-display"><div class="gift-object">${orchid}<b>Orchid flowers</b><small>A little colour for the day</small></div><div class="gift-object">${chocolates}<b>Bournville hearts</b><small>A favourite chocolate treat</small></div><div class="gift-object jhumka-gift"><svg viewBox="0 0 180 130" role="img" aria-label="A pair of traditional gold jhumka earrings"><defs><linearGradient id="goldJ" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".48" stop-color="#d99a32"/><stop offset="1" stop-color="#9d5d1c"/></linearGradient></defs><g stroke="#9d5d1c" stroke-width="2" fill="url(#goldJ)"><path d="M43 25q0-10 12-10t12 10q0 8-12 12-12-4-12-12Z"/><path d="M113 25q0-10 12-10t12 10q0 8-12 12-12-4-12-12Z"/><path d="M43 43Q28 52 31 76Q33 98 55 103Q77 98 79 76Q82 52 67 43Z"/><path d="M113 43Q98 52 101 76Q103 98 125 103Q147 98 149 76Q152 52 137 43Z"/></g><g fill="none" stroke="#fff0b0" stroke-width="2"><path d="M47 53q8 7 16 0M117 53q8 7 16 0M39 74q16 12 32 0M109 74q16 12 32 0"/></g><g fill="#f8d77b" stroke="#9d5d1c" stroke-width="1"><circle cx="55" cy="111" r="4"/><circle cx="125" cy="111" r="4"/><circle cx="43" cy="91" r="3"/><circle cx="67" cy="91" r="3"/><circle cx="113" cy="91" r="3"/><circle cx="137" cy="91" r="3"/></g><path d="M55 34v8M125 34v8" stroke="#9d5d1c" stroke-width="2"/></svg><b>Little golden jhumkas</b><small>A tiny sparkle for the keepsake box</small></div><button class="gift-object camera-gift" id="polaroidGift" type="button" aria-expanded="false">${polaroidCamera}<b>A little Polaroid camera</b><small>Tap to capture a Bali moment</small></button></div><div class="polaroid-shot" id="polaroidShot"><svg viewBox="0 0 210 145" role="img" aria-label="A colourful illustrated Bali landscape photograph"><defs><linearGradient id="photoSky" x2="0" y2="1"><stop stop-color="#f8b982"/><stop offset=".58" stop-color="#f8dfaa"/><stop offset="1" stop-color="#b6d9bd"/></linearGradient></defs><rect width="210" height="145" fill="url(#photoSky)"/><circle cx="158" cy="37" r="17" fill="#fff0b5"/><path d="M0 103L48 55 82 91 123 44 210 108V145H0Z" fill="#729c79"/><path d="M0 119Q44 94 87 119T210 112V145H0Z" fill="#4f8062"/><path d="M0 130Q45 113 93 132T210 125" fill="none" stroke="#d4e2aa" stroke-width="4"/><path d="M25 92q-4-23 9-35q13 12 8 35M31 83q-15-12-24-4q9 12 24 4M35 79q13-17 26-9q-9 14-26 9" fill="#386d50"/><path d="M160 108q-3-21 10-34q12 13 8 34M167 96q-15-11-24-3q9 11 24 3M171 92q12-16 24-8q-8 13-24 8" fill="#386d50"/><path d="M105 25q8-7 16 0q-8 7-16 0" fill="#fff8df"/><text x="105" y="138" text-anchor="middle" font-size="8" fill="#fff9e9" letter-spacing="2">BALI · SOMEWHERE SLOW</text></svg><span>Wish you were here… collecting little moments.</span></div><p class="orchid-caption">Flowers for the windowsill, chocolate for a little treat, and a camera for the moments you didn’t plan.</p>`+GI.map((g,i)=>`<div class="gf${o[i]?" open":""}"><button class="gb" data-i="${i}" aria-expanded="${!!o[i]}"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#${g[0]}"/></svg><span><b>${g[1]}</b><small>${o[i]?"Opened · Tap to fold":"Tap to unfold note"}</small></span></button><div class="gt">${g[2]}</div></div>`).join(""));
+    const cam=$("#polaroidGift"),shot=$("#polaroidShot");if(cam&&shot)cam.onclick=()=>{const open=!shot.classList.contains("show");shot.classList.toggle("show",open);cam.setAttribute("aria-expanded",String(open));cam.querySelector("small").textContent=open?"A little Bali snapshot, saved ✨":"Tap to capture a Bali moment";if(open){fx(["📸","✨","🌴"],innerWidth/2,innerHeight*.48,14);if(on)chime()}};
+    $$(".gb").forEach(b=>b.onclick=()=>{const p=b.parentElement,i=b.dataset.i,op=!p.classList.contains("open");p.classList.toggle("open",op);b.setAttribute("aria-expanded",op);b.querySelector("small").textContent=op?"Opened · Tap to fold":"Tap to unfold note";if(op){const q=jg("gifts","{}");q[i]=1;js("gifts",q);fx(["🌿","✨"],innerWidth/2,innerHeight*.5,8);if(on)chime()}});
+  }
+
+  function openBreath(){
+    box(`<h3 class="xh">A Breathing Pause</h3><p>No rush, no score. Stay for one breath or ten.</p><div class="br" id="brb">Breathe in</div><p style="text-align:center;font-weight:700;color:var(--md-primary)">4 seconds in · 4 seconds out</p>`);
+    clearInterval(window.bi);let ph=0;
+    const step=()=>{const el=$("#brb");if(!el)return;ph^=1;el.classList.toggle("in",!!ph);el.textContent=ph?"Breathe in…":"Breathe out…"};
+    setTimeout(step,80);window.bi=setInterval(step,4000);
+  }
+
+  function openMem(){
+    let m=jg("mem","[]");
+    if(!Array.isArray(m))m=[];
+    // Older versions stored plain strings; normalize them without losing anything.
+    m=m.map((v,i)=>typeof v==="string"?{id:"old-"+i,text:v,date:"A saved moment"}:v).filter(v=>v&&typeof v.text==="string");
+    let editing=null;
+    box(`<h3 class="xh">Memory Journal</h3><p>The map shows where you went. Only you know how it felt. Keep the little moments — even the wonderfully ordinary ones.</p><div class="chips">${["A café I stumbled upon","A view I loved","A place to remember","A detour that became my favourite"].map(c=>`<button type="button">${c}</button>`).join("")}</div><p><textarea id="mt" aria-label="A memory" placeholder="A smell, a sound, a tiny surprise… write freely."></textarea></p><div class="journal-tools"><button class="btn" id="ms">Keep this memory</button><button class="btn tonal" id="me" type="button" hidden>Cancel edit</button></div><div class="journal-tools"><button class="btn outlined" id="jx" type="button">Export memories ↓</button></div><p class="map-caption" id="jhint" aria-live="polite">Your notes stay in this browser on this device.</p><div id="ml" style="margin-top:.7rem"></div>`);
+    const save=()=>js("mem",m);
+    const L=()=>{
+      const list=$("#ml");
+      list.replaceChildren();
+      if(!m.length){const empty=document.createElement("div");empty.className="note";empty.textContent="Your journal is waiting for its first little discovery.";list.append(empty);return}
+      m.slice().reverse().forEach(v=>{
+        const e=document.createElement("div");e.className="mem";
+        const date=document.createElement("small");date.className="mem-date";date.textContent=v.date||"A saved moment";
+        const body=document.createElement("div");body.textContent=v.text;
+        const actions=document.createElement("div");actions.className="mem-actions";
+        const edit=document.createElement("button");edit.type="button";edit.textContent="Edit note";edit.onclick=()=>{$("#mt").value=v.text;editing=v.id;$("#ms").textContent="Save changes";$("#me").hidden=false;$("#mt").focus()};
+        const del=document.createElement("button");del.type="button";del.textContent="Remove";del.onclick=()=>{if(!del.dataset.arm){del.dataset.arm="1";del.textContent="Tap again to remove";setTimeout(()=>{delete del.dataset.arm;del.textContent="Remove"},3000);return};m=m.filter(x=>x.id!==v.id);save();L();$("#jhint").textContent="Memory removed."};
+        actions.append(edit,del);e.append(date,body,actions);list.append(e);
+      });
+    };
+    L();
+    $$(".chips button").forEach(b=>b.onclick=()=>{$("#mt").value=b.textContent+": ";$("#mt").focus()});
+    $("#me").onclick=()=>{editing=null;$("#mt").value="";$("#ms").textContent="Keep this memory";$("#me").hidden=true};
+    $("#ms").onclick=()=>{
+      const v=$("#mt").value.trim();if(!v){$("#jhint").textContent="Add a few words first — or simply leave the journal for another day.";return}
+      if(editing){const item=m.find(x=>x.id===editing);if(item)item.text=v;editing=null;$("#ms").textContent="Keep this memory";$("#me").hidden=true;$("#jhint").textContent="Your memory has been updated."}
+      else{m.push({id:"m-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),text:v,date:new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})});$("#jhint").textContent="A little moment, safely tucked away."}
+      save();$("#mt").value="";L();fx(["🌸","✨"],innerWidth/2,innerHeight*.6,8);
+    };
+    $("#jx").onclick=()=>{
+      if(!m.length){$("#jhint").textContent="There are no memories to export just yet.";return}
+      const content=["CHIMANI'S BALI JOURNAL","",...m.map((v,i)=>`${i+1}. ${v.date||"A saved moment"}\n${v.text}\n`)].join("\n");
+      const blob=new Blob([content],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Chimani-Bali-Memories.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("#jhint").textContent="Your journal export is ready.";
+    };
+  }
+
+  const forestFind=$("#forestFind"),forestDiscovery=$("#forestDiscovery");
+  if(forestFind&&forestDiscovery){
+    const forestNotes=[
+      "An orchid has opened beside the old stone. It looks like it has been waiting for the morning light.",
+      "Mau's pawprints disappear around the bend. He is almost certainly looking for snacks.",
+      "A little feather rests on the moss. The photographer sparrow must have passed this way.",
+      "The trail is quieter here. Keep this small pocket of calm for later."
+    ];
+    let forestIndex=0;
+    forestFind.onclick=()=>{ensureJourneySound();forestDiscovery.textContent=forestNotes[forestIndex++%forestNotes.length];fx(["🌸","🍃","✨"],innerWidth/2,innerHeight*.55,10);if(on)chime()};
+  }
+  $$("[data-next]").forEach(b=>b.onclick=()=>go(+b.dataset.next));
+  $("#xb").onclick=openGifts;$("#dm").onclick=openMap;$("#dl").onclick=()=>$("#lb").click();$("#dg").onclick=openGifts;$("#dbr").onclick=openBreath;$("#dc").onclick=openMem;$("#dh").onclick=()=>{shut();st(0)};
+  st(0);
+
+  /* ---------- 60fps Continuous Scroll Film ---------- */
+  let S=1,VX=0,VY=0,cs=1,dirty=true;
+  function fit(){
+    const a=innerWidth/innerHeight,vw=clamp(900*a,1000,1600),vh=vw/a;
+    S=innerWidth/vw;VX=(1600-vw)/2;VY=900-vh-(innerWidth<720?62:0);cs=clamp(1600/vw,1,1.75);
+    $("#stars").setAttribute("viewBox",`${VX} ${VY} ${vw} ${vh}`);
+    for(const k in LY){const d=$("#"+k);d.style.width=(LY[k][0]+200)*S+"px";d.style.height=900*S+"px";d.style.left=-100*S+"px"}
+    const dockLift = innerWidth < 720 ? Math.max(82*S, 74) : 0;
+    const c=$("#chars"),cw=600*S*cs;c.style.width=cw+"px";c.style.height=400*S*cs+"px";c.style.left=(innerWidth-cw)/2+"px";c.style.bottom=((125-20*cs)*S + dockLift)+"px";
+    $("#sh").style.width=$("#sh").style.height=380*S+"px";
+    for(const id of["#sn","#so"])$(id).style.width=$(id).style.height=100*S+"px";
+    $("#moon").style.width=$("#moon").style.height=92*S+"px";
+    $("#moon").style.transform=`translate3d(${(1150-46-VX)*S}px,${(230-46-VY)*S}px,0)`;
+    dirty=true;
+  }
+  fit();addEventListener("resize",fit);
+
+  const NAV=$$(".lk"),P=$$(".pn"),max=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const go=i=>scrollTo({top:clamp(i,0,N-1)/(N-1)*max(),behavior:reduce?"auto":"smooth"});
+  NAV.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $("#go").onclick=()=>{ensureJourneySound();go(1)};$("#again").onclick=()=>go(0);$("#dBack").onclick=()=>go(ci-1);$("#dStart").onclick=()=>scrollTo({top:0,behavior:"auto"});
+  addEventListener("keydown",e=>{if(!$("#ov2").hidden){if(e.key==="Escape")shut();return}if(!IN.hidden&&e.key==="Escape"){closeIntro();return}if(["ArrowDown","ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(ci+1)}if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(ci-1)}});
+
+  let tmx=0,tmy=0,mx=0,my=0,cur=0,last=-1,vel=0,walk=0,face=1,t0=performance.now(),lastCharacterFrame=0;
+  if(!matchMedia("(pointer:coarse)").matches){
+    addEventListener("pointermove",e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+  }
+  const tw=(v,c,w)=>Math.max(0,1-Math.abs(v-c)/w);
+
+  function frame(t){
+    try{
+      const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
+      const tgt=clamp(scrollY/max(),0,1),prev=cur;
+      cur+=(tgt-cur)*(reduce?1:1-Math.pow(.84,dt*60));
+      if(Math.abs(tgt-cur)<2e-5)cur=tgt;
+      vel+=((cur-prev)/dt-vel)*.15;
+      const pmx=mx,pmy=my;mx+=(tmx-mx)*.07;my+=(tmy-my)*.07;
+
+      if(dirty||cur!==last||Math.abs(mx-pmx)>1e-5||Math.abs(my-pmy)>1e-5){
+        last=cur;dirty=false;
+        for(const k in LY){
+          const f=k==="gC"?[4800,14,6]:k==="gF"?[2600,8,4]:k==="gH"?[6800,22,9]:k==="gM"?[9600,36,12]:[12800,70,16];
+          $("#"+k).style.transform=`translate3d(${(-VX-cur*f[0]-mx*f[1])*S}px,${-my*f[2]*S}px,0)`;
+        }
+        const c=cur*(N-1);
+        SKD.forEach((d,i)=>{d.style.opacity=i?ease(clamp(c-(i-1),0,1)):1});
+        const q=Math.min(cur/.84,1),sx=500+q*600,sy=600-Math.sin(Math.PI*q)*380,so=1-ease(clamp((cur-.85)/.1,0,1)),no=ease(clamp((cur-.85)/.11,0,1));
+        const pos=(el,r)=>{el.style.transform=`translate3d(${(sx-r-VX)*S}px,${(sy-r-VY)*S}px,0)`;el.style.opacity=so};
+        pos($("#sh"),190);pos($("#sn"),50);pos($("#so"),50);$("#so").style.opacity=so*q**3;
+        $("#rays").style.opacity=(so*.75).toFixed(2);
+        $("#moon").style.opacity=no;$("#stars").setAttribute("opacity",no);
+        document.body.classList.toggle("night-mode",cur>.82);
+        $("#t1").style.opacity=.08*tw(cur,.65,.22);$("#t2").style.opacity=.17*tw(cur,.82,.18);$("#t3").style.opacity=.38*ease(clamp((cur-.82)/.18,0,1));
+        $("#bar").style.width=cur*100+"%";
+
+        P.forEach(p=>{
+          const d=c-p.dataset.i,a=clamp(1.7-Math.abs(d)*2.8,0,1);
+          p.style.opacity=a;p.style.visibility=a>.01?"visible":"hidden";
+          p.style.transform=`translate3d(0,${(-d*55).toFixed(1)}px,0)`;
+          p.style.pointerEvents=a>.7?"auto":"none";
+        });
+
+        const i=Math.round(c);
+        if(i!==ci){
+          ci=i;$("#dBack").disabled=$("#dStart").disabled=i<1;
+          NAV.forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+          scape(KEYS[i]);
+          if(IN.hidden)fx(["🌸","✨","🌺"],innerWidth/2,innerHeight*.55,8);
+        }
+      }
+
+      if(hopBoost>0)hopBoost=Math.max(0,hopBoost-dt*2.4);
+      // The landscape remains scroll-responsive at the display refresh rate.
+      // Character SVG transforms are the expensive part on mobile GPUs, so
+      // update them at a measured 60/90 Hz rather than on every excess RAF.
+      if(t-lastCharacterFrame>=characterFrameMs){
+        lastCharacterFrame=t;
+        const sp=clamp(Math.abs(vel)*12,0,1),hb=Math.sin(hopBoost*Math.PI)*24;
+        walk+=(sp*9+1.2)*dt;face+=((vel<-.003?-1:1)-face)*.12;
+        const s1=Math.abs(Math.sin(walk)),br=Math.sin(t/900)*2;
+        $("#ma").setAttribute("transform",`translate(-40 ${(-s1*11*sp+br-hb).toFixed(1)}) scale(${face.toFixed(3)} 1) rotate(${(Math.sin(walk)*3*sp).toFixed(2)})`);
+        $("#ct").setAttribute("transform",`translate(-190 ${(-Math.abs(Math.sin(walk+1.1))*9*sp-hb*.85).toFixed(1)}) scale(${face.toFixed(3)} 1)`);
+        $("#bd").setAttribute("transform",`translate(130 ${(-300+Math.sin(t/430)*16-sp*34-hb*1.2).toFixed(1)}) scale(${(-face).toFixed(3)} ${(1+Math.sin(t/110)*.05*(1+sp)).toFixed(3)})`);
+      }
+    }catch(e){}
+    if(!document.hidden)requestAnimationFrame(frame);
+  }
+  let frameRunning=false;
+  const startFrames=()=>{if(!frameRunning&&!document.hidden){frameRunning=true;requestAnimationFrame(t=>{frameRunning=false;frame(t)})}};
+  document.addEventListener("visibilitychange",startFrames,{passive:true});
+  startFrames();
+})();
+</script>
+
+<script>
+/* Safe recovery controls if an earlier interactive script fails on a mobile browser. */
+(function(){
+  const intro=document.getElementById('intro');
+  const slot=document.getElementById('is');
+  function leaveIntro(){
+    if(intro){intro.classList.add('out');intro.style.display='none';intro.hidden=true;}
+    document.body.style.overflow='';
+    window.scrollTo(0,0);
+  }
+  if(slot && !slot.children.length){
+    slot.innerHTML='<div class="intro-card"><span class="badge">Chimani’s Bali Trip</span><h2>A little island story is waiting.</h2><p class="sub">The parcel is ready. Let’s begin the journey.</p><button class="btn" id="recoveryBegin" type="button">Begin the journey →</button></div>';
+    const b=document.getElementById('recoveryBegin');
+    if(b)b.addEventListener('click',leaveIntro);
+  }
+  const skip=document.getElementById('sk');
+  if(skip){skip.addEventListener('click',function(e){e.preventDefault();leaveIntro();});}
+  const sections=[...document.querySelectorAll('.pn')];
+  function goTo(n){
+    leaveIntro();
+    const target=sections.find(el=>Number(el.dataset.i)===Number(n))||sections[0];
+    if(target)target.scrollIntoView({behavior:'auto',block:'start'});
+  }
+  document.querySelectorAll('.lk[data-i]').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.i)));
+  const begin=document.getElementById('go');
+  if(begin)begin.addEventListener('click',()=>goTo(1));
+  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.next)));
+  const again=document.getElementById('again');
+  if(again)again.addEventListener('click',()=>goTo(0));
+})();
+</script>
+
+</body>
+</html>
